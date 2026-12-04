@@ -188,67 +188,25 @@ export default function Home() {
               </p>
 
               <div className="mt-9 grid gap-4 sm:grid-cols-2">
-
-                <a
-                  href={GROUP_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group rounded-2xl border border-white/10 bg-black/20 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.04]"
-                >
-                  <p className="text-[9px] font-black tracking-[0.25em] text-white/30">
-                    SESSION // 01
-                  </p>
-
-                  <p className="mt-4 text-lg font-black">
-                    GROUP TRAINING
-                  </p>
-
-                  <p className="mt-4 text-4xl font-black">
-                    $60
-                  </p>
-
-                  <div className="my-4 h-[1px] bg-white/10" />
-
-                  <p className="text-sm text-white/45">
-                    Per athlete • 1 hour
-                  </p>
-
-                  <p className="mt-5 text-xs font-black tracking-[0.15em] text-white/60 transition group-hover:text-white">
-                    BOOK GROUP →
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </p>
-                </a>
-
-                <a
-                  href={INDIVIDUAL_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group rounded-2xl border border-white/10 bg-black/20 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.04]"
-                >
-                  <p className="text-[9px] font-black tracking-[0.25em] text-white/30">
-                    SESSION // 02
-                  </p>
-
-                  <p className="mt-4 text-lg font-black">
-                    PRIVATE TRAINING
-                  </p>
-
-                  <p className="mt-4 text-4xl font-black">
-                    $85
-                  </p>
-
-                  <div className="my-4 h-[1px] bg-white/10" />
-
-                  <p className="text-sm text-white/45">
-                    1-on-1 • 1 hour
-                  </p>
-
-                  <p className="mt-5 text-xs font-black tracking-[0.15em] text-white/60 transition group-hover:text-white">
-                    BOOK PRIVATE →
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </p>
-                </a>
-
+                {[
+                  {name: "Individual QB Training", price: 85, detail: "Personalized one-on-one development for all skill levels.", href: INDIVIDUAL_BOOKING_URL},
+                  {name: "High School Boys Group", price: 60, detail: "Advanced mechanics, pocket movement and competitive drills.", href: GROUP_BOOKING_URL},
+                  {name: "Elementary & Middle School Group", price: 60, detail: "Build fundamentals, accuracy, footwork and confidence.", href: null},
+                  {name: "Girls Flag Football Group", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: null},
+                ].map((program, index) => (
+                  <article key={program.name} className="flex flex-col rounded-2xl border border-white/10 bg-black/20 p-6">
+                    <p className="text-[10px] font-black tracking-[0.25em] text-white/50">SESSION // {String(index + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-4 text-xl font-black">{program.name}</h3>
+                    <p className="mt-3 text-4xl font-black">${program.price}</p>
+                    <p className="mt-2 text-sm text-white/60">Per athlete • 1 hour</p>
+                    <p className="my-4 text-sm leading-relaxed text-white/65">{program.detail}</p>
+                    {program.href ? (
+                      <a href={program.href} target="_blank" rel="noopener noreferrer" className="mt-auto rounded-full bg-white px-4 py-3 text-center text-sm font-bold text-black transition hover:bg-white/80">Book session →<span className="sr-only"> (opens in a new tab)</span></a>
+                    ) : (
+                      <p className="mt-auto rounded-full border border-white/20 px-4 py-3 text-center text-sm font-bold text-white/65">Booking opens soon</p>
+                    )}
+                  </article>
+                ))}
               </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -304,7 +262,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="rounded-full border border-white/20 px-7 py-3 text-center font-bold text-white transition hover:bg-white hover:text-black"
                 >
-                  Book Group Training →
+                  Book High School Boys →
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
 
@@ -744,8 +702,7 @@ export default function Home() {
                 </h2>
 
                 <p className="mx-auto mt-6 max-w-xl leading-relaxed text-white/55">
-                  Choose your training option and book an available
-                  Sunday session directly online.
+                  Choose your training program and book an available session directly online.
                 </p>
 
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -766,7 +723,7 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className="rounded-full border border-white/20 px-8 py-4 font-bold text-white transition hover:bg-white hover:text-black"
                   >
-                    Book Group →
+                    Book High School Boys →
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
 
