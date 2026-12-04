@@ -191,8 +191,8 @@ export default function Home() {
                 {[
                   {name: "Individual QB Training", price: 85, detail: "Personalized one-on-one development for all skill levels.", href: INDIVIDUAL_BOOKING_URL},
                   {name: "High School Boys Group", price: 60, detail: "Advanced mechanics, pocket movement and competitive drills.", href: GROUP_BOOKING_URL},
-                  {name: "Elementary & Middle School Group", price: 60, detail: "Build fundamentals, accuracy, footwork and confidence.", href: null},
-                  {name: "Girls Flag Football Group", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: null},
+                  {name: "Elementary & Middle School Group", price: 60, detail: "Build fundamentals, accuracy, footwork and confidence.", href: "https://calendly.com/taenextlevelqbs/elementary-middle-school-group-qb-training"},
+                  {name: "Girls Flag Football Group", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: "https://calendly.com/taenextlevelqbs/girls-flag-football-group-qb-training"},
                 ].map((program, index) => (
                   <article key={program.name} className="flex flex-col rounded-2xl border border-white/10 bg-black/20 p-6">
                     <p className="text-[10px] font-black tracking-[0.25em] text-white/50">SESSION // {String(index + 1).padStart(2, "0")}</p>
