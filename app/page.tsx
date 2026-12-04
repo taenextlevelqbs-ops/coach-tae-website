@@ -225,7 +225,7 @@ export default function Home() {
                   <p className="mt-5 text-sm font-bold">BUY PRIVATE PACKAGE →</p>
                 </a>
               </div>
-              <p className="mt-3 text-xs text-white/50">Packages include three sessions. Scheduling is arranged after purchase; existing Calendly single-session bookings require separate payment.</p>
+              <p className="mt-3 text-xs text-white/50">Group package holders can request three Sunday training dates without another payment. Private package scheduling is arranged separately. Regular Calendly bookings require separate payment.</p>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
 
