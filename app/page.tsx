@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import SiteNav from "./SiteNav";
 
 const SHOP_URL = "https://dmvattack.myshopify.com/";
@@ -194,7 +195,7 @@ export default function Home() {
                   {name: "Elementary & Middle School Group", price: 60, detail: "Build fundamentals, accuracy, footwork and confidence.", href: "https://calendly.com/taenextlevelqbs/elementary-middle-school-group-qb-training"},
                   {name: "Girls Flag Football Group", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: "https://calendly.com/taenextlevelqbs/girls-flag-football-group-qb-training"},
                 ].map((program, index) => (
-                  <article key={program.name} className="flex flex-col rounded-2xl border border-white/10 bg-black/20 p-6">
+                  <article key={program.name} id={program.name === "Girls Flag Football Group" ? "girls-flag" : undefined} className="flex scroll-mt-28 flex-col rounded-2xl border border-white/10 bg-black/20 p-6">
                     <p className="text-[10px] font-black tracking-[0.25em] text-white/50">SESSION // {String(index + 1).padStart(2, "0")}</p>
                     <h3 className="mt-4 text-xl font-black">{program.name}</h3>
                     <p className="mt-3 text-4xl font-black">${program.price}</p>
@@ -225,7 +226,8 @@ export default function Home() {
                   <p className="mt-5 text-sm font-bold">BUY PRIVATE PACKAGE →</p>
                 </a>
               </div>
-              <p className="mt-3 text-xs text-white/50">Group package holders can request three Sunday training dates without another payment. Private package scheduling is arranged separately. Regular Calendly bookings require separate payment.</p>
+              <p className="mt-3 text-xs text-white/60">Use the scheduling link from your Stripe checkout to request three Sunday dates. Coach Tae confirms availability by email. Private package scheduling is arranged separately.</p>
+              <Link href="/group-package" className="mt-3 inline-block text-sm font-bold underline underline-offset-4">Already paid for a group package?</Link>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
 
