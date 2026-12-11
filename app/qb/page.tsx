@@ -13,8 +13,8 @@ const base = "https://calendly.com/taenextlevelqbs/";
 const programs = [
   {name:"Individual QB Training", time:"8:00 AM · 9:00 AM · 2:30 PM · 3:30 PM", price:85, link:"individual-training-clone", detail:"1-on-1 quarterback development"},
   {name:"High School Boys", time:"11:00 AM – 12:00 PM", price:60, link:"group-training", detail:"Group QB training"},
-  {name:"Girls Flag Football", time:"12:00 – 1:00 PM", price:60, link:"girls-flag-football-group-qb-training", detail:"Group flag football QB training"},
-  {name:"Elementary & Middle School Boys", time:"1:00 – 2:00 PM", price:60, link:"elementary-middle-school-group-qb-training", detail:"Youth group QB development"},
+  {name:"Girls Flag Football", time:"12:00 – 1:00 PM", price:60, link:"high-school-boys-group-qb-training-clone", detail:"Group flag football QB training"},
+  {name:"Elementary & Middle School Boys", time:"1:00 – 2:00 PM", price:60, link:"hs-boys-group-clone", detail:"Youth group QB development"},
 ];
 
 export default function QuickTrainingPage() {
