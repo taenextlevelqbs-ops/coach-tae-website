@@ -189,18 +189,31 @@ export default function Home() {
               </p>
 
 <div className="mt-6 rounded-2xl border border-white/15 bg-black/20 p-5"><p className="text-xs font-bold uppercase tracking-widest text-white/50">Training location</p><p className="mt-2 font-bold">Hal &amp; Berni Hanson Regional Park</p><p className="mt-1 text-sm text-white/70">22831 Hanson Park Drive, Aldie, VA 20105</p><a href="https://maps.apple/p/a4VjN~hA47TU-_" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold underline">Get directions →</a></div>
+              <section aria-label="Sunday training schedule" className="mt-6 rounded-2xl border border-white/15 p-5">
+                <h3 className="text-lg font-black">Sunday Training Schedule</h3>
+                <p className="mt-1 text-xs text-white/60">All times Eastern • 60-minute sessions • Subject to live availability</p>
+                <dl className="mt-4 divide-y divide-white/10">
+                  {[
+                    ["8:00 AM", "Individual Training"], ["9:00 AM", "Individual Training"],
+                    ["11:00 AM", "High School Boys Group"], ["12:00 PM", "Girls Flag Football Group"],
+                    ["1:00 PM", "Elementary & Middle School Boys Group"],
+                    ["2:30 PM", "Individual Training"], ["3:30 PM", "Individual Training"],
+                  ].map(([time, name]) => <div key={time} className="flex items-baseline justify-between gap-4 py-3 text-sm"><dt className="shrink-0 font-bold">{time}</dt><dd className="text-right text-white/75">{name}</dd></div>)}
+                </dl>
+              </section>
               <div className="mt-9 grid gap-4 sm:grid-cols-2">
                 {[
-                  {name: "Individual QB Training", price: 85, detail: "Personalized one-on-one development for all skill levels.", href: INDIVIDUAL_BOOKING_URL},
-                  {name: "High School Boys Group", price: 60, detail: "Advanced mechanics, pocket movement and competitive drills.", href: GROUP_BOOKING_URL},
-                  {name: "Elementary & Middle School Group", price: 60, detail: "Build fundamentals, accuracy, footwork and confidence.", href: "https://calendly.com/taenextlevelqbs/elementary-middle-school-group-qb-training"},
-                  {name: "Girls Flag Football Group", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: "https://calendly.com/taenextlevelqbs/girls-flag-football-group-qb-training"},
+                  {name: "Individual QB Training", time: "8:00 AM, 9:00 AM, 2:30 PM, 3:30 PM", price: 85, detail: "Personalized one-on-one development for all skill levels.", href: INDIVIDUAL_BOOKING_URL},
+                  {name: "High School Boys Group", time: "11:00 AM", price: 60, detail: "Advanced mechanics, pocket movement and competitive drills.", href: GROUP_BOOKING_URL},
+                  {name: "Elementary & Middle School Group", time: "1:00 PM", price: 60, detail: "Build fundamentals, accuracy, footwork and confidence.", href: "https://calendly.com/taenextlevelqbs/elementary-middle-school-group-qb-training"},
+                  {name: "Girls Flag Football Group", time: "12:00 PM", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: "https://calendly.com/taenextlevelqbs/girls-flag-football-group-qb-training"},
                 ].map((program, index) => (
                   <article key={program.name} id={program.name === "Girls Flag Football Group" ? "girls-flag" : undefined} className="flex scroll-mt-28 flex-col rounded-2xl border border-white/10 bg-black/20 p-6">
                     <p className="text-[10px] font-black tracking-[0.25em] text-white/50">SESSION // {String(index + 1).padStart(2, "0")}</p>
                     <h3 className="mt-4 text-xl font-black">{program.name}</h3>
                     <p className="mt-3 text-4xl font-black">${program.price}</p>
                     <p className="mt-2 text-sm text-white/60">Per athlete • 1 hour</p>
+                    <p className="mt-3 text-sm font-semibold text-white">Sundays · {program.time} ET</p>
                     <p className="my-4 text-sm leading-relaxed text-white/65">{program.detail}</p>
                     {program.href ? (
                       <a href={program.href} target="_blank" rel="noopener noreferrer" className="mt-auto rounded-full bg-white px-4 py-3 text-center text-sm font-bold text-black transition hover:bg-white/80">Book session →<span className="sr-only"> (opens in a new tab)</span></a>
