@@ -58,6 +58,7 @@ export default async function GroupPackage({searchParams}: {searchParams: Promis
     <p className="mt-8 text-xs font-black tracking-[0.25em] text-white/50">PREPAID GROUP TRAINING</p>
     <h1 className="mt-3 text-4xl font-black">Schedule your three sessions.</h1>
     <p className="mt-4 text-white/70">One package. Three Sunday sessions. No additional payment. Choose your athlete’s group and three preferred dates. Coach Tae will confirm availability by email.</p>
+<div className="mt-6 rounded-2xl border border-white/15 bg-black/20 p-5"><p className="text-xs font-bold uppercase tracking-widest text-white/50">Training location</p><p className="mt-2 font-bold">Hal &amp; Berni Hanson Regional Park</p><p className="mt-1 text-sm text-white/70">22831 Hanson Park Drive, Aldie, VA 20105</p><a href="https://maps.apple/p/a4VjN~hA47TU-_" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold underline">Get directions →</a></div>
     {params.submitted === "1" ? <div className="mt-8 rounded-xl border border-white/20 p-5"><h2 className="text-xl font-bold">Request sent.</h2><p className="mt-2 text-white/70">Your dates are requests, not confirmed reservations. Please wait for Coach Tae to confirm them.</p></div> : purchase ? <form action={submit} className="mt-8 grid gap-5">
       <input type="hidden" name="session_id" value={id}/>
       <p className="text-sm font-bold">Payment verified • $150 • 3 sessions</p>
