@@ -205,8 +205,8 @@ export default function Home() {
                 {[
                   {name: "Individual QB Training", time: "8:00 AM, 9:00 AM, 2:30 PM, 3:30 PM", price: 85, detail: "Personalized one-on-one development for all skill levels.", href: INDIVIDUAL_BOOKING_URL},
                   {name: "High School Boys Group", time: "11:00 AM", price: 60, detail: "Advanced mechanics, pocket movement and competitive drills.", href: GROUP_BOOKING_URL},
-                  {name: "Elementary & Middle School Group", time: "1:00 PM", price: 60, detail: "Build fundamentals, accuracy, footwork and confidence.", href: "https://calendly.com/taenextlevelqbs/elementary-middle-school-group-qb-training"},
-                  {name: "Girls Flag Football Group", time: "12:00 PM", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: "https://calendly.com/taenextlevelqbs/girls-flag-football-group-qb-training"},
+                  {name: "Elementary & Middle School Group", time: "1:00 PM", price: 60, detail: "Build fundamentals, accuracy, footwork and confidence.", href: "https://calendly.com/taenextlevelqbs/hs-boys-group-clone"},
+                  {name: "Girls Flag Football Group", time: "12:00 PM", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: "https://calendly.com/taenextlevelqbs/high-school-boys-group-qb-training-clone"},
                 ].map((program, index) => (
                   <article key={program.name} id={program.name === "Girls Flag Football Group" ? "girls-flag" : undefined} className="flex scroll-mt-28 flex-col rounded-2xl border border-white/10 bg-black/20 p-6">
                     <p className="text-[10px] font-black tracking-[0.25em] text-white/50">SESSION // {String(index + 1).padStart(2, "0")}</p>
