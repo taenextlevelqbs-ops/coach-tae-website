@@ -188,6 +188,7 @@ export default function Home() {
                 pocket movement, and game-specific quarterback situations.
               </p>
 
+<div className="mt-6 rounded-2xl border border-white/15 bg-black/20 p-5"><p className="text-xs font-bold uppercase tracking-widest text-white/50">Training location</p><p className="mt-2 font-bold">Hal &amp; Berni Hanson Regional Park</p><p className="mt-1 text-sm text-white/70">22831 Hanson Park Drive, Aldie, VA 20105</p><a href="https://maps.apple/p/a4VjN~hA47TU-_" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold underline">Get directions →</a></div>
               <div className="mt-9 grid gap-4 sm:grid-cols-2">
                 {[
                   {name: "Individual QB Training", price: 85, detail: "Personalized one-on-one development for all skill levels.", href: INDIVIDUAL_BOOKING_URL},
