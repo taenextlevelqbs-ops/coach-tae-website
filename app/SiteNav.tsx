@@ -5,6 +5,7 @@ import Image from "next/image";
 
 const links = [
   { href: "#training", label: "Training" },
+  { href: "/qb-standard", label: "QB Standard" },
   { href: "#about", label: "About Coach Tae" },
   { href: "#attack", label: "DMV Attack" },
   { href: "#foundation", label: "Foundation" },
@@ -101,7 +102,7 @@ export default function SiteNav() {
               </a>
             ))}
             <a href={shopUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
-              <span className="mobile-nav-number">06</span>
+              <span className="mobile-nav-number">{String(links.length + 1).padStart(2, "0")}</span>
               Shop DMV Attack
               <span className="mobile-nav-arrow" aria-hidden="true">↗</span>
               <span className="sr-only">(opens in a new tab)</span>
