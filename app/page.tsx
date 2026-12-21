@@ -195,8 +195,7 @@ export default function Home() {
                 <dl className="mt-4 divide-y divide-white/10">
                   {[
                     ["8:00 AM", "Individual Training"], ["9:00 AM", "Individual Training"],
-                    ["11:00 AM", "High School Boys Group"], ["12:00 PM", "Girls Flag Football Group"],
-                    ["1:00 PM", "Elementary & Middle School Boys Group"],
+                    ["11:00 AM", "Boys Tackle QB Group"], ["12:00 PM", "Girls Flag Football Group"],
                     ["2:30 PM", "Individual Training"], ["3:30 PM", "Individual Training"],
                   ].map(([time, name]) => <div key={time} className="flex items-baseline justify-between gap-4 py-3 text-sm"><dt className="shrink-0 font-bold">{time}</dt><dd className="text-right text-white/75">{name}</dd></div>)}
                 </dl>
@@ -204,8 +203,7 @@ export default function Home() {
               <div className="mt-9 grid gap-4 sm:grid-cols-2">
                 {[
                   {name: "Individual QB Training", time: "8:00 AM, 9:00 AM, 2:30 PM, 3:30 PM", price: 85, detail: "Personalized one-on-one development for all skill levels.", href: INDIVIDUAL_BOOKING_URL},
-                  {name: "High School Boys Group", time: "11:00 AM", price: 60, detail: "Advanced mechanics, pocket movement and competitive drills.", href: GROUP_BOOKING_URL},
-                  {name: "Elementary & Middle School Group", time: "1:00 PM", price: 60, detail: "Build fundamentals, accuracy, footwork and confidence.", href: "https://calendly.com/taenextlevelqbs/hs-boys-group-clone"},
+                  {name: "Boys Tackle QB Group", time: "11:00 AM", price: 60, detail: "Elementary, middle and high school boys train together with age-appropriate mechanics, footwork and competitive drills.", href: GROUP_BOOKING_URL},
                   {name: "Girls Flag Football Group", time: "12:00 PM", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: "https://calendly.com/taenextlevelqbs/high-school-boys-group-qb-training-clone"},
                 ].map((program, index) => (
                   <article key={program.name} id={program.name === "Girls Flag Football Group" ? "girls-flag" : undefined} className="flex scroll-mt-28 flex-col rounded-2xl border border-white/10 bg-black/20 p-6">
@@ -278,7 +276,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="rounded-full border border-white/20 px-7 py-3 text-center font-bold text-white transition hover:bg-white hover:text-black"
                 >
-                  Book High School Boys →
+                  Book Boys Tackle Group →
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
 
@@ -739,7 +737,7 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className="rounded-full border border-white/20 px-8 py-4 font-bold text-white transition hover:bg-white hover:text-black"
                   >
-                    Book High School Boys →
+                    Book Boys Tackle Group →
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
 
