@@ -194,27 +194,26 @@ export default function Home() {
                 <p className="mt-1 text-xs text-white/60">All times Eastern • 60-minute sessions • Subject to live availability</p>
                 <dl className="mt-4 divide-y divide-white/10">
                   {[
-                    ["8:00 AM", "Individual Training"], ["9:00 AM", "Individual Training"],
-                    ["11:00 AM", "Boys Tackle QB Group"], ["12:00 PM", "Girls Flag Football Group"],
-                    ["2:30 PM", "Individual Training"], ["3:30 PM", "Individual Training"],
+                    ["9:00 AM", "Individual Training"], ["10:00 AM", "Individual Training"],
+                    ["11:00 AM", "Boys Tackle QB Group"], ["12:00 PM", "Individual Training"],
                   ].map(([time, name]) => <div key={time} className="flex items-baseline justify-between gap-4 py-3 text-sm"><dt className="shrink-0 font-bold">{time}</dt><dd className="text-right text-white/75">{name}</dd></div>)}
                 </dl>
               </section>
               <div className="mt-9 grid gap-4 sm:grid-cols-2">
                 {[
-                  {name: "Individual QB Training", time: "8:00 AM, 9:00 AM, 2:30 PM, 3:30 PM", price: 85, detail: "Personalized one-on-one development for all skill levels.", href: INDIVIDUAL_BOOKING_URL},
+                  {name: "Individual QB Training", time: "9:00 AM, 10:00 AM, 12:00 PM", price: 85, detail: "Personalized one-on-one development for all skill levels.", href: INDIVIDUAL_BOOKING_URL},
                   {name: "Boys Tackle QB Group", time: "11:00 AM", price: 60, detail: "Elementary, middle and high school boys train together with age-appropriate mechanics, footwork and competitive drills.", href: GROUP_BOOKING_URL},
-                  {name: "Girls Flag Football Group", time: "12:00 PM", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts.", href: "https://calendly.com/taenextlevelqbs/high-school-boys-group-qb-training-clone"},
+                  {name: "Girls Flag Football Group", time: "By arrangement", price: 60, detail: "Quarterback mechanics, quick release and flag football concepts. Contact Coach Tae for availability.", href: "mailto:taenextlevelqbs@gmail.com"},
                 ].map((program, index) => (
                   <article key={program.name} id={program.name === "Girls Flag Football Group" ? "girls-flag" : undefined} className="flex scroll-mt-28 flex-col rounded-2xl border border-white/10 bg-black/20 p-6">
                     <p className="text-[10px] font-black tracking-[0.25em] text-white/50">SESSION // {String(index + 1).padStart(2, "0")}</p>
                     <h3 className="mt-4 text-xl font-black">{program.name}</h3>
                     <p className="mt-3 text-4xl font-black">${program.price}</p>
                     <p className="mt-2 text-sm text-white/60">Per athlete • 1 hour</p>
-                    <p className="mt-3 text-sm font-semibold text-white">Sundays · {program.time} ET</p>
+                    <p className="mt-3 text-sm font-semibold text-white">{program.time === "By arrangement" ? "By arrangement" : `Sundays · ${program.time} ET`}</p>
                     <p className="my-4 text-sm leading-relaxed text-white/65">{program.detail}</p>
                     {program.href ? (
-                      <a href={program.href} target="_blank" rel="noopener noreferrer" className="mt-auto rounded-full bg-white px-4 py-3 text-center text-sm font-bold text-black transition hover:bg-white/80">Book session →<span className="sr-only"> (opens in a new tab)</span></a>
+                      <a href={program.href} target="_blank" rel="noopener noreferrer" className="mt-auto rounded-full bg-white px-4 py-3 text-center text-sm font-bold text-black transition hover:bg-white/80">{program.time === "By arrangement" ? "Contact Coach Tae →" : "Book session →"}<span className="sr-only">{program.time === "By arrangement" ? " (opens email)" : " (opens in a new tab)"}</span></a>
                     ) : (
                       <p className="mt-auto rounded-full border border-white/20 px-4 py-3 text-center text-sm font-bold text-white/65">Booking opens soon</p>
                     )}
